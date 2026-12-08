@@ -1,0 +1,42 @@
+{
+ "icon": {
+  "bytes": 2398,
+  "file": "/tmp/qm_icon135.png",
+  "h": 135,
+  "mime": "image/png",
+  "sha256": "1df047a479e0da55b4e0f7f02654c11a2fd6ec3fe485c96b821b45e4137644cd",
+  "source_bytes": 2398,
+  "url": "https://zahalski.dev/upload/awz.load.ai/5iop0twpoh.png",
+  "w": 135
+ },
+ "shot-1": {
+  "bytes": 231331,
+  "file": "/tmp/qm_slot1.png",
+  "h": 720,
+  "mime": "image/png",
+  "sha256": "506faaaf3c6cb507631d3e4eabca29b9560ac203e5af5db4e74c64e2d9eb2fc4",
+  "source_bytes": 231331,
+  "url": "https://zahalski.dev/upload/awz.load.ai/6zclmm0npa.png",
+  "w": 1280
+ },
+ "shot-2": {
+  "bytes": 204831,
+  "file": "/tmp/qm_slot2.png",
+  "h": 720,
+  "mime": "image/png",
+  "sha256": "bcae03de3e402fd76ef1029ceb5d6622b8553c5ee9034f6049b9e603234576ff",
+  "source_bytes": 204831,
+  "url": "https://zahalski.dev/upload/awz.load.ai/m2rkjv0bny.png",
+  "w": 1280
+ },
+ "shot-3": {
+  "bytes": 236305,
+  "file": "/tmp/qm_slot3.png",
+  "h": 720,
+  "mime": "image/png",
+  "sha256": "7d8a8ba563c50c69716823d7543e3c0b64011832509763514c9b57ec21777ead",
+  "source_bytes": 236305,
+  "url": "https://zahalski.dev/upload/awz.load.ai/c6ni3ws005.png",
+  "w": 1280
+ }
+}

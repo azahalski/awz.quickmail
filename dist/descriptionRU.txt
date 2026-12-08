@@ -1,17 +1,56 @@
-[size=24pt][b]Основная функциональность[/b][/size]
+[center][size=18pt][b]AWZ: Немедленная отправка писем[/b][/size]
+[IMG WIDTH=225 HEIGHT=9]https://zahalski.dev/upload/awz.load.ai/lv1iyow5dj.png[/IMG][/center]
+[center]
+[TABLE][TR][TH][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][IMG WIDTH=150 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/5bgfxic7b1.png[/IMG][/TH][TH][b]Отмеченные почтовые шаблоны уходят получателю сразу: письмо отправляется в момент добавления в очередь b_event, а не при следующем запуске агента.[/b][/TH][TH][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][IMG WIDTH=150 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/5bgfxic7b1.png[/IMG][/TH][/TR][TR][TH][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TH][/TR][TR][TH][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][IMG WIDTH=150 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/5bgfxic7b1.png[/IMG][/TH][TH][color=#8b93b3]Ничего править в коде не нужно: отметки ставятся галочками в настройках модуля или на странице каждого шаблона.[/color][/TH][TH][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][IMG WIDTH=150 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/5bgfxic7b1.png[/IMG][/TH][/TR][/TABLE][/center]
+[center]
+[TABLE][TR][TH][center][IMG WIDTH=72 HEIGHT=72]https://zahalski.dev/upload/awz.load.ai/rdij24icnp.png[/IMG][/center]
 
-Модуль [b]awz.quickmail[/b] позволяет отправлять отмеченные почтовые шаблоны немедленно через [b]Bitrix\Main\Mail\Event::sendImmediate()[/b] сразу после записи в таблицу [b]b_event[/b].
+[center][b]Немедленная отправка[/b][/center][color=#8b93b3]письмо уходит сразу после добавления в очередь - минуя планировщик агента[/color][/TH][TH][center][IMG WIDTH=10 HEIGHT=20]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/center][/TH][TH][center][IMG WIDTH=72 HEIGHT=72]https://zahalski.dev/upload/awz.load.ai/hxhhzw22jb.png[/IMG][/center]
 
-[size=22pt][b]Ключевые возможности:[/b][/size]
+[center][b]Отметки на каждом шаблоне[/b][/center][color=#8b93b3]немедленная отправка и удаление из очереди включаются отдельно для каждого шаблона[/color][/TH][/TR][TR][TH][center][IMG WIDTH=10 HEIGHT=20]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/center][/TH][TH][center][IMG WIDTH=10 HEIGHT=20]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/center][/TH][TH][center][IMG WIDTH=10 HEIGHT=20]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/center][/TH][/TR][TR][TH][center][IMG WIDTH=72 HEIGHT=72]https://zahalski.dev/upload/awz.load.ai/yqlysmu5fz.png[/IMG][/center]
 
-[list][*][b]Немедленная отправка:[/b] Письма отправляются сразу же, минуя очередь стандартного агента
-[*][b]Удаление из очереди:[/b] Опциональное удаление отправленных писем из очереди [b]b_event[/b] для предотвращения дублирования
-[*][b]Блокировка отправки:[/b] Возможность полностью заблокировать отправку писем через стандартный механизм
-[*][b]Удобный интерфейс:[/b] Настройка как на уровне списка шаблонов, так и при редактировании конкретного шаблона[/list]
+[center][b]Без двойных писем[/b][/center][color=#8b93b3]отмеченный шаблон блокируется от повторной отправки обычным механизмом[/color][/TH][TH][center][IMG WIDTH=10 HEIGHT=20]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/center][/TH][TH][center][IMG WIDTH=72 HEIGHT=72]https://zahalski.dev/upload/awz.load.ai/4pnzhtmv18.png[/IMG][/center]
 
-[size=24pt][b]Как это работает[/b][/size]
+[center][b]Настраивается мышью[/b][/center][color=#8b93b3]галочки в таблице настроек и во вкладке на странице шаблона - без правки кода[/color][/TH][/TR][/TABLE]
+[/center]
 
-1. При добавлении письма в очередь ([b]OnAfterEventAdd[/b]) модуль проверяет, отмечен ли шаблон для немедленной отправки
-2. Если да, письмо отправляется немедленно через [b]sendImmediate()[/b]
-3. Если включена опция удаления, письмо удаляется из очереди после успешной отправки
-4. При попытке отправки через обычный механизм ([b]OnBeforeEventSend[/b]) модуль блокирует отправку
+[center][size=18pt][b]Как работает[/b][/size]
+[IMG WIDTH=225 HEIGHT=9]https://zahalski.dev/upload/awz.load.ai/lv1iyow5dj.png[/IMG][/center]
+[center]
+[TABLE]
+[TR][TD][IMG WIDTH=44 HEIGHT=44]https://zahalski.dev/upload/awz.load.ai/pbihf7axfa.png[/IMG][/TD][TD][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TD][TD]Письмо добавляется в очередь b_event - модуль срабатывает в момент добавления записи[/TD][/TR]
+[TR][TD][IMG WIDTH=44 HEIGHT=44]https://zahalski.dev/upload/awz.load.ai/ierih45i2x.png[/IMG][/TD][TD][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TD][TD]Модуль проверяет отметки шаблона и отправляет письмо немедленно через Bitrix\Main\Mail\Event::sendImmediate()[/TD][/TR]
+[TR][TD][IMG WIDTH=44 HEIGHT=44]https://zahalski.dev/upload/awz.load.ai/jhuuvdo7z4.png[/IMG][/TD][TD][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TD][TD]Если письмо попало в очередь без привязки к шаблону, запись расщепляется: по каждому отмеченному шаблону события создаётся отдельное письмо, и каждое уходит немедленно[/TD][/TR]
+[TR][TD][IMG WIDTH=44 HEIGHT=44]https://zahalski.dev/upload/awz.load.ai/9mdljctue6.png[/IMG][/TD][TD][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TD][TD]После отправки письмо удаляется из очереди (если включена отметка удаления), а действия модуля логируются[/TD][/TR]
+[/TABLE]
+[/center]
+
+[center][size=18pt][b]Настройки и права[/b][/size]
+[IMG WIDTH=225 HEIGHT=9]https://zahalski.dev/upload/awz.load.ai/lv1iyow5dj.png[/IMG][/center]
+[center]
+[TABLE]
+[TR][TD][IMG WIDTH=44 HEIGHT=44]https://zahalski.dev/upload/awz.load.ai/yxjc6rau1o.png[/IMG][/TD][TD][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TD][TD][b]Таблица шаблонов:[/b] код сайта, тип шаблона, тема письма и отметки «Отправлять немедленно» и «Удалять из b_event» в одной строке[/TD][/TR]
+[TR][TD][IMG WIDTH=44 HEIGHT=44]https://zahalski.dev/upload/awz.load.ai/fkhr6dq4yh.png[/IMG][/TD][TD][IMG WIDTH=10 HEIGHT=10]https://zahalski.dev/upload/awz.load.ai/4zhdkguvu3.png[/IMG][/TD][TD][b]Вкладка на шаблоне:[/b] те же отметки на странице редактирования каждого почтового шаблона[/TD][/TR]
+[/TABLE]
+[/center]
+
+[LIST]
+[*]Глобальный выключатель в настройках: обработчики отправки временно отключаются без сброса отметок шаблонов
+[*]Разграничение доступа: просмотр и редактирование настроек, управление правами - ролями для пользователей и групп
+[/LIST]
+
+[center][size=18pt][b]Для разработчиков[/b][/size]
+[IMG WIDTH=225 HEIGHT=9]https://zahalski.dev/upload/awz.load.ai/lv1iyow5dj.png[/IMG][/center]
+[color=#8b93b3]Отметки шаблонов хранятся в опции OPTS модуля awz.quickmail - сериализованный массив «id шаблона => битовая маска»: MASK_ACTIVE = 2 (немедленная отправка), MASK_DELETE = 4 (удаление из очереди).[/color]
+
+[b]Публичные методы Helper[/b]
+[CODE]use Awz\Quickmail\Helper;
+
+Helper::isActive(5);        // шаблон №5 отмечен для немедленной отправки
+Helper::isDelete(5);        // шаблон №5 отмечен для удаления из очереди
+Helper::getMask(5);         // текущая битовая маска шаблона
+Helper::sendImmediate(1234); // немедленная отправка события очереди b_event
+Helper::deleteEvent(1234);   // удаление события из очереди b_event[/CODE]
+
+[b]Как устроена отправка[/b]
+Модуль обрабатывает два события почты: OnAfterEventAdd (по \Bitrix\Main\Mail\Internal\Event::OnAfterAdd) - немедленная отправка отмеченных шаблонов, удаление обработанных писем и расщепление записей без привязки к шаблону; OnBeforeEventSend - блокировка повторной отправки отмеченных шаблонов обычным механизмом. Вкладка на странице шаблона подключается событием OnAdminTabControlBegin.
